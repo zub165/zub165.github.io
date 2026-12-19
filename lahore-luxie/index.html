@@ -70,7 +70,19 @@
       var help = document.getElementById('boot-help');
       if (help) help.hidden = false;
     }, 15000);
+    // Earlier releases installed an offline service worker that kept serving
+    // the old app; remove it so every visit loads the current release.
+    if ('serviceWorker' in navigator) {
+      var scope = new URL(document.querySelector('base').href).href;
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { if (r.scope === scope) r.unregister(); });
+      });
+      if (window.caches) {
+        ['flutter-app-cache', 'flutter-temp-cache', 'flutter-app-manifest']
+          .forEach(function (k) { caches.delete(k); });
+      }
+    }
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=6ac7e3b4ff" async></script>
 </body>
 </html>
