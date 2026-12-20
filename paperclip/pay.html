@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#8b5cf6" />
+  <title>Unlock Paperclip Web</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=1.0.2" />
+  <link rel="stylesheet" href="site.css?v=1.0.2" />
+</head>
+<body>
+  <main class="panel">
+    <h1 id="title" style="margin: 0 0 6px; font-size: 1.5rem;">Unlock Paperclip Web</h1>
+    <p style="color: var(--muted); margin: 0;">One-time payment for the browser version. Android and iOS apps are on the stores.</p>
+    <div class="price" id="price">—</div>
+    <ol style="padding-left: 1.2rem;">
+      <li>Pay with PayPal (button below).</li>
+      <li>Email your PayPal receipt to <a id="mail" href="#">zub165@yahoo.com</a> with the subject “Paperclip web access”.</li>
+      <li>Enter the unlock code you receive. Access is saved in this browser.</li>
+    </ol>
+
+    <a class="btn paypal block" id="paypalMe" href="#" target="_blank" rel="noopener">Pay with PayPal</a>
+
+    <label for="code">Unlock code</label>
+    <input id="code" type="text" autocomplete="off" placeholder="PCLIP-XXXX-XXXX" />
+    <button class="btn primary block" id="unlockBtn" type="button">Unlock web app</button>
+
+    <hr class="sep" />
+    <p style="font-weight: 600; margin-bottom: 0;">Admin access</p>
+    <label for="adminEmail">Admin email</label>
+    <input id="adminEmail" type="email" autocomplete="username" />
+    <label for="adminPassword">Admin password</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" />
+    <button class="btn block" id="adminBtn" type="button">Sign in as admin</button>
+
+    <div class="msg" id="msg" role="status"></div>
+
+    <p style="text-align: center; font-size: 0.85rem; margin-top: 18px;">
+      <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a>
+    </p>
+  </main>
+
+  <script src="paypal-config.js?v=1.0.2"></script>
+  <script>
+    (function () {
+      var cfg = window.PAPERCLIP_PAYPAL || {};
+      var key = cfg.storageKey || 'paperclip_web_paid_v1';
+      var appPath = cfg.appPath || '/paperclip/app/';
+      var msg = document.getElementById('msg');
+
+      function show(type, text) { msg.className = 'msg ' + type; msg.textContent = text; }
+
+      try { if (localStorage.getItem(key) === '1') { location.replace(appPath); return; } } catch (e) {}
+
+      document.getElementById('price').textContent = cfg.priceLabel || '';
+      var me = document.getElementById('paypalMe');
+      me.href = cfg.paypalMeUrl;
+      me.textContent = 'Pay ' + (cfg.priceLabel || '') + ' with PayPal';
+      var mail = document.getElementById('mail');
+      mail.textContent = cfg.contactEmail;
+      mail.href = 'mailto:' + cfg.contactEmail + '?subject=' + encodeURIComponent('Paperclip web access');
+
+      async function sha256(text) {
+        var bytes = new TextEncoder().encode(text);
+        var digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      }
+
+      function grant() {
+        try { localStorage.setItem(key, '1'); } catch (e) {}
+        show('ok', 'Access unlocked. Opening the app…');
+        setTimeout(function () { location.href = appPath; }, 500);
+      }
+
+      document.getElementById('unlockBtn').addEventListener('click', async function () {
+        var code = (document.getElementById('code').value || '').trim().toUpperCase();
+        if (!code) { show('error', 'Enter the unlock code from your email.'); return; }
+        var hash = await sha256(code);
+        if ((cfg.unlockCodeHashes || []).indexOf(hash) >= 0) { grant(); return; }
+        show('error', 'That unlock code is not valid. Check it, or email ' + cfg.contactEmail + '.');
+      });
+
+      document.getElementById('adminBtn').addEventListener('click', async function () {
+        var email = (document.getElementById('adminEmail').value || '').trim().toLowerCase();
+        var password = document.getElementById('adminPassword').value || '';
+        if (!email || !password) { show('error', 'Enter the admin email and password.'); return; }
+        var hash = await sha256(email + ':' + password);
+        if (hash === cfg.adminHash) { grant(); return; }
+        show('error', 'Wrong admin email or password.');
+      });
+    })();
+  </script>
+</body>
+</html>
