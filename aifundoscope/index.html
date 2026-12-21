@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="icon" type="image/png" href="favicon.png?v=1.1.2">
+    <link rel="apple-touch-icon" href="favicon-192.png?v=1.1.2">
     <title>AI Fundoscope - Intelligent Retinal Image Analysis</title>
     <meta name="description" content="AI Fundoscope is a mobile and web application that uses artificial intelligence to analyze fundoscopic (retinal) images and assist healthcare professionals with screening for diabetic retinopathy, AMD, and glaucoma.">
     <style>
@@ -49,6 +53,19 @@
             padding: 32px 24px; text-align: center; color: var(--secondary);
         }
         .footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+        .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+        .cta a { padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+        .cta .primary { background: #fff; color: #1d4ed8; }
+        .cta .ghost { border: 1px solid rgba(255,255,255,.6); color: #fff; }
+        .hero img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.3); margin-bottom: 12px; }
+        .card { transition: transform .15s ease, box-shadow .15s ease; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,.12); }
+        .tag { display: inline-block; font-size: .72em; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; margin-left: 6px; vertical-align: middle; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #0b1120; --card: #111a2e; --text: #e2e8f0; --secondary: #94a3b8; --primary: #60a5fa; }
+            .card, .footer { border-color: #1e293b; }
+            .store-note { background: #111a2e; border-color: #1e3a8a; }
+        }
         .store-note {
             background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px;
             padding: 14px 18px; margin-top: 16px; font-size: 0.95em;
@@ -57,10 +74,16 @@
 </head>
 <body>
     <div class="hero">
+        <img src="favicon-192.png" alt="AI Fundoscope icon">
         <h1>AI Fundoscope</h1>
         <p>Intelligent retinal image analysis for screening diabetic retinopathy, age-related macular degeneration, and glaucoma.</p>
         <div>
-            <span class="badge">Mobile App · Web App · AI-Assisted Screening</span>
+            <span class="badge">Version 1.1.2 · Android · iOS · Web · macOS</span>
+        </div>
+        <div class="cta">
+            <a class="primary" href="pay.html">Use the web app</a>
+            <a class="ghost" href="support.html">Support</a>
+            <a class="ghost" href="privacy-policy.html">Privacy</a>
         </div>
     </div>
 
@@ -97,12 +120,24 @@
                     <p>Organize exams by patient, with clinical history such as diabetes and hypertension.</p>
                 </div>
                 <div class="card">
+                    <h3>AI Fundoscope Premium <span class="tag">New</span></h3>
+                    <p>Monthly subscription in the App Store and Google Play: premium AI grading with gpt-4o-mini vision, with free on-server AI grading for everyone else.</p>
+                </div>
+                <div class="card">
+                    <h3>Research Analytics</h3>
+                    <p>De-identified, aggregate screening statistics with small cells suppressed, for approved researchers.</p>
+                </div>
+                <div class="card">
+                    <h3>8 Themes · 15 Languages</h3>
+                    <p>Light, Dark, Desert, Emerald, Azure, Ramadan, Night and Calligraphy themes, with Arabic and Urdu right-to-left support.</p>
+                </div>
+                <div class="card">
                     <h3>Diagnostic Reports</h3>
                     <p>Generate clinical summaries and referral recommendations for each exam.</p>
                 </div>
                 <div class="card">
                     <h3>On-the-Go</h3>
-                    <p>Available on Android and iOS mobile devices as well as web browsers.</p>
+                    <p>Available on Android, iOS and macOS, and in web browsers after a one-time PayPal unlock.</p>
                 </div>
             </div>
         </div>
@@ -131,8 +166,9 @@
     </div>
 
     <div class="footer">
-        <p>&copy; <span id="year"></span> AI Fundoscope. All rights reserved.</p>
+        <p>&copy; <span id="year"></span> AI Fundoscope by Innovators Generation. All rights reserved.</p>
         <p>
+            <a href="pay.html">Web app</a>
             <a href="privacy-policy.html">Privacy Policy</a>
             <a href="terms-of-service.html">Terms of Service</a>
             <a href="support.html">Support</a>
