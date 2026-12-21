@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/psychplanner/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Psychopharm Planner — prescribing, titration, tapering, switching and interaction planning for psychiatric medications.">
+  <meta name="theme-color" content="#2E5BBA">
+
+  <script>
+  (function () {
+    var KEY = 'psychplanner_web_paid_v1';
+    try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
+    location.replace('/psychplanner/pay.html');
+  })();
+  </script>
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Psychopharm Planner">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=1.0.1"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png?v=1.0.1"/>
+  <link rel="apple-touch-icon" href="icons/Icon-192.png?v=1.0.1">
+
+  <title>Psychopharm Planner</title>
+  <link rel="manifest" href="manifest.json">
+  <style>html, body { background: #F6F8FC; }</style>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

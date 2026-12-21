@@ -1,0 +1,17 @@
+{
+    "name": "Psychopharm Planner",
+    "short_name": "PsychPlanner",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F6F8FC",
+    "theme_color": "#2E5BBA",
+    "description": "Prescribing, titration, tapering, switching and interaction planning for psychiatric medications.",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": [
+        {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"},
+        {"src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    ]
+}
