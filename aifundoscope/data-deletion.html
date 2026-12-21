@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account &amp; Data Deletion - AI Fundoscope</title>
+    <meta name="description" content="Request deletion of your AI Fundoscope account and associated personal data.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --danger: #ef4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        h1 { color: var(--primary); margin-bottom: 8px; }
+        h2 { color: var(--primary); margin: 32px 0 12px; }
+        .last-updated { color: var(--secondary); font-style: italic; margin-bottom: 24px; }
+        .card {
+            background: var(--card); border: 1px solid #e2e8f0; border-radius: 12px;
+            padding: 24px; margin-bottom: 20px;
+        }
+        .warning {
+            background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
+            border-radius: 12px; padding: 20px; margin-bottom: 20px;
+        }
+        .contact {
+            background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px;
+            padding: 24px; margin-top: 24px;
+        }
+        .contact a { color: var(--primary); }
+        form label { display: block; font-weight: 600; margin: 14px 0 6px; }
+        form input[type="text"], form input[type="email"], form select, form textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+            border-radius: 8px; font-size: 1em; font-family: inherit;
+        }
+        .btn {
+            display: inline-block; margin-top: 18px; padding: 12px 24px;
+            background: var(--danger); color: #fff; border: none; border-radius: 8px;
+            font-size: 1em; cursor: pointer;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-secondary {
+            background: #e2e8f0; color: var(--text); margin-left: 10px;
+        }
+        .hide { display: none; }
+        .success { color: #059669; font-weight: 600; }
+        ul, ol { padding-left: 24px; }
+        .footer { margin-top: 48px; text-align: center; color: var(--secondary); font-size: 0.9em; }
+        .footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+    </style>
+</head>
+<body>
+    <h1>Account &amp; Data Deletion</h1>
+    <p class="last-updated">Last Updated: December 20, 2026</p>
+
+    <h2>App &amp; developer</h2>
+    <ul>
+        <li><strong>App name:</strong> AI Fundoscope</li>
+        <li><strong>Developer / legal entity:</strong> Innovators Generation</li>
+        <li><strong>Contact:</strong> <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a></li>
+        <li><strong>Android app ID:</strong> com.innovationgeneration.aifundoscope</li>
+        <li><strong>iOS bundle ID:</strong> com.innovationgeneration.aiFundoscope</li>
+    </ul>
+
+    <p>You may request deletion of your AI Fundoscope account and all associated personal data at any time, as required by the Apple App Store and Google Play Store. This page explains what gets deleted and how to submit a request.</p>
+
+    <h2>What is deleted</h2>
+    <div class="card">
+        <ul>
+            <li>Your account profile (username, email address, password).</li>
+            <li>Patient records and clinical notes you created.</li>
+            <li>Uploaded retinal images, thumbnails, and AI analysis results.</li>
+            <li>Diagnostic reports and exam history.</li>
+            <li>Authentication tokens and session data.</li>
+        </ul>
+    </div>
+
+    <h2>What is retained</h2>
+    <div class="card">
+        <p>To comply with applicable medical and legal record-keeping requirements, we may retain <strong>anonymized</strong> data such as model-evaluation metrics and audit logs that do not identify you personally. Retained data cannot be used to identify you after deletion.</p>
+    </div>
+
+    <div class="warning">
+        <strong>Important:</strong> Account deletion is permanent and cannot be undone. Consider exporting your data before submitting a request. Deletion requests are processed within 30 days.
+    </div>
+
+    <h2>Submit a deletion request</h2>
+    <div class="card">
+        <button class="btn" type="button" onclick="toggleForm()">Open Deletion Request Form</button>
+        <button class="btn btn-secondary" type="button" onclick="location.href='mailto:zub165@yahoo.com?subject=AI%20Fundoscope%20Account%20Deletion%20Request'">Email Us Instead</button>
+
+        <form id="deletionForm" class="hide" action="#" method="post">
+            <label for="username">Username (required)</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="email">Registered email address (required)</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="reason">Reason for deletion (optional)</label>
+            <select id="reason" name="reason">
+                <option value="">Select a reason...</option>
+                <option value="no_longer_needed">No longer needed</option>
+                <option value="privacy">Privacy concerns</option>
+                <option value="switching">Switching to another tool</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="notes">Additional notes (optional)</label>
+            <textarea id="notes" name="notes" rows="4"></textarea>
+
+            <button class="btn" type="button" onclick="submitRequest()">Submit Deletion Request</button>
+        </form>
+
+        <div id="successMessage" class="hide">
+            <p class="success">Your deletion request has been prepared. Please send it to
+            <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a> — our team will process it within 30 days.
+            Be sure to include your username and registered email address.</p>
+        </div>
+    </div>
+
+    <h2>Deletion in-app</h2>
+    <div class="card">
+        <p>You may also delete your data directly within the application:</p>
+        <ol>
+            <li>Open AI Fundoscope and go to <strong>Settings</strong>.</li>
+            <li>Tap <strong>Delete account &amp; data</strong> and confirm. Your AI Fundoscope account and subscription record are deleted from our server and sign-in data is cleared from the device.</li>
+            <li>Patient records and retinal images you uploaded are not tied to a personal login. To have them erased, email <a href="mailto:zub165@yahoo.com?subject=Delete%20My%20Data%20-%20AI%20Fundoscope">zub165@yahoo.com</a> with the subject "Delete My Data" and the patient IDs used.</li>
+            <li>Cancelling a Premium subscription is done in the store: iPhone &rarr; Settings &rarr; Apple ID &rarr; Subscriptions, or Google Play &rarr; Profile &rarr; Payments &amp; subscriptions. Deleting your account does not cancel billing on its own.</li>
+            <li>Submit this web form to delete your account and server-side records.</li>
+        </ol>
+    </div>
+
+    <div class="contact">
+        <p><strong>Data Protection Contact:</strong> <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a></p>
+        <p><strong>Support:</strong> <a href="support.html">Support page</a></p>
+    </div>
+
+    <div class="footer">
+        <p>&copy; <span id="year"></span> AI Fundoscope. All rights reserved.</p>
+        <p>
+            <a href="index.html">About</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-of-service.html">Terms of Service</a>
+            <a href="support.html">Support</a>
+        </p>
+    </div>
+
+    <script>
+        function toggleForm() {
+            document.getElementById('deletionForm').classList.toggle('hide');
+        }
+
+        function submitRequest() {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            if (!username || !email) {
+                alert('Please fill in your username and registered email address.');
+                return;
+            }
+
+            const reason = document.getElementById('reason').value;
+            const notes = document.getElementById('notes').value.trim();
+            const subject = encodeURIComponent('AI Fundoscope Account Deletion Request - ' + username);
+            const body = encodeURIComponent(
+                'Username: ' + username + '\n' +
+                'Email: ' + email + '\n' +
+                'Reason: ' + (reason || 'Not specified') + '\n\n' +
+                'Notes: ' + (notes || 'None')
+            );
+
+            document.getElementById('deletionForm').classList.add('hide');
+            document.getElementById('successMessage').classList.remove('hide');
+
+            // Open the user's email client pre-filled with the request.
+            window.location.href = 'mailto:zub165@yahoo.com?subject=' + subject + '&body=' + body;
+        }
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

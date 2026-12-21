@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - AI Fundoscope</title>
+    <meta name="description" content="Support page for the AI Fundoscope application. Get help with troubleshooting, account issues, and data requests.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+        h1 { color: var(--primary); margin-bottom: 8px; }
+        h2 { color: var(--primary); margin: 32px 0 12px; }
+        .last-updated { color: var(--secondary); font-style: italic; margin-bottom: 24px; }
+        .card {
+            background: var(--card); border: 1px solid #e2e8f0; border-radius: 12px;
+            padding: 20px; margin-bottom: 16px;
+        }
+        .contact {
+            background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px;
+            padding: 24px; margin-top: 24px;
+        }
+        .contact a { color: var(--primary); }
+        ul, ol { padding-left: 24px; }
+        .footer { margin-top: 48px; text-align: center; color: var(--secondary); font-size: 0.9em; }
+        .footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+        strong { color: var(--text); }
+    </style>
+</head>
+<body>
+    <h1>AI Fundoscope — Support</h1>
+    <p class="last-updated">Last Updated: December 20, 2026</p>
+
+    <h2>App &amp; developer</h2>
+    <ul>
+        <li><strong>App name:</strong> AI Fundoscope</li>
+        <li><strong>Developer / legal entity:</strong> Innovators Generation</li>
+        <li><strong>Contact:</strong> <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a></li>
+        <li><strong>Android app ID:</strong> com.innovationgeneration.aifundoscope</li>
+        <li><strong>iOS bundle ID:</strong> com.innovationgeneration.aiFundoscope</li>
+    </ul>
+
+    <p>We're here to help. If you experience an issue with the AI Fundoscope application, review the common topics below or contact our support team.</p>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="card">
+        <h3>Which image formats are supported?</h3>
+        <p>JPEG (.jpg, .jpeg) and PNG (.png) images up to 10 MB in size. For best results, use a well-lit, in-focus retinal image.</p>
+    </div>
+
+    <div class="card">
+        <h3>How do I create or recover an account?</h3>
+        <p>Open the application and tap <strong>Register</strong> to create an account with a username, email, and password. If you forget your password, contact support for account recovery assistance.</p>
+    </div>
+
+    <div class="card">
+        <h3>Why is my analysis still pending?</h3>
+        <p>AI analysis runs asynchronously after image upload. The results typically appear within seconds to a few minutes depending on server load. You can view progress on the Analysis screen. If analysis remains pending for more than 5 minutes, contact support.</p>
+    </div>
+
+    <div class="card">
+        <h3>Is my medical data secure?</h3>
+        <p>All data is transmitted over encrypted HTTPS connections and stored securely. Authentication uses JWT tokens, and access is limited to your account. See the <a href="privacy-policy.html">Privacy Policy</a> for full details.</p>
+    </div>
+
+    <div class="card">
+        <h3>How do I delete my account or data?</h3>
+        <p>Use the <a href="data-deletion.html">Data Deletion</a> page to submit an account and data deletion request, or contact support directly. Deletion requests are processed within 30 days.</p>
+    </div>
+
+    <div class="card">
+        <h3>Troubleshooting: upload fails</h3>
+        <ol>
+            <li>Confirm you are signed in to the application.</li>
+            <li>Check your internet connection (HTTPS access to the API must be allowed).</li>
+            <li>Ensure the image is JPG or PNG and under 10 MB.</li>
+            <li>Retry after a few seconds.</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h3>Troubleshooting: camera or gallery permissions</h3>
+        <p>Grant camera and photo-library permissions when prompted. On Android, permissions can be managed under <em>Settings &rarr; Apps &rarr; AI Fundoscope &rarr; Permissions</em>. On iOS, under <em>Settings &rarr; Privacy &rarr; Camera / Photos</em>.</p>
+    </div>
+
+    <h2>Contact Support</h2>
+    <div class="contact">
+        <p><strong>Email:</strong> <a href="mailto:zub165@yahoo.com">zub165@yahoo.com</a></p>
+        <p><strong>Account &amp; Data Deletion:</strong> <a href="data-deletion.html">Data Deletion Request</a></p>
+        <p><strong>Response time:</strong> We typically respond within 2 business days.</p>
+        <p>When e-mailing support, please include your app version (1.1.0), device model, and a brief description of the issue.</p>
+    </div>
+
+    <div class="footer">
+        <p>&copy; <span id="year"></span> AI Fundoscope. All rights reserved.</p>
+        <p>
+            <a href="index.html">About</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-of-service.html">Terms of Service</a>
+            <a href="data-deletion.html">Data Deletion</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
