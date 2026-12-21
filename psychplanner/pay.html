@@ -8,7 +8,7 @@
   <title>Unlock Psychopharm Planner Web</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
-  <script src="paypal-config.js"></script>
+  <script src="paypal-config.js?v=1.0.1-2"></script>
 </head>
 <body>
   <div class="wrap">
@@ -92,7 +92,8 @@
     var adminEmail = document.getElementById('adminEmail');
     var adminPassword = document.getElementById('adminPassword');
     var adminBtn = document.getElementById('adminBtn');
-    adminEmail.value = cfg.adminEmail || '';
+    var adminLoginUrl = cfg.adminLoginUrl || 'https://api.mywaitime.com/adhan-api/v1/admin/login/';
+    adminEmail.value = cfg.adminEmail || cfg.contactEmail || '';
     [adminEmail, adminPassword].forEach(function (el) {
       el.addEventListener('input', function () { notice.className = 'notice'; });
     });
@@ -106,7 +107,7 @@
       try {
         var controller = new AbortController();
         var timer = setTimeout(function () { controller.abort(); }, 15000);
-        var res = await fetch(cfg.adminLoginUrl, {
+        var res = await fetch(adminLoginUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email, password: password }),
