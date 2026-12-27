@@ -44,7 +44,7 @@ _flutter.buildConfig = {"engineRevision":"a804b261645ef8c13eb3d5c44a5c2fb0340c55
 // Hosts such as Hostinger cache JavaScript for days; a per-build query keeps
 // returning visitors on the latest release.
 (function () {
-  var v = 'db9af84894';
+  var v = 'a985f51053';
   _flutter.buildConfig.builds.forEach(function (b) {
     if (b.mainJsPath) b.mainJsPath += '?v=' + v;
   });
