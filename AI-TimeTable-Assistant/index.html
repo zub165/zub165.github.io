@@ -3,17 +3,214 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/AI-TimeTable-Assistant/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="description" content="AI Time — talking AI assistant for time management. Speak to track activities, get coaching, and plan your day on phone, tablet, and TV." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    <meta name="description" content="AI Time — talking AI assistant for voice time management. Track activities by voice, plan your day, and review weekly stats." />
     <meta name="theme-color" content="#4361ee" />
+    <meta property="og:title" content="AI Time — Talking Time Assistant" />
+    <meta property="og:description" content="Talk to track your day. Voice commands, Pomodoro, schedule goals, and weekly stats." />
+    <meta property="og:image" content="https://zub165.github.io/AI-TimeTable-Assistant/flyer.jpg" />
+    <meta property="og:url" content="https://zub165.github.io/AI-TimeTable-Assistant/" />
     <title>AI Time — Talking Time Assistant</title>
-    <script type="module" crossorigin src="/AI-TimeTable-Assistant/assets/index-DsbZwEwL.js"></script>
-    <link rel="stylesheet" crossorigin href="/AI-TimeTable-Assistant/assets/index-iVRT5sBV.css">
+    <style>
+      :root {
+        --primary: #4361ee;
+        --secondary: #3a0ca3;
+        --accent: #764ba2;
+        --bg: #f6f4ff;
+        --card: #fff;
+        --text: #1a1a2e;
+        --muted: #5c5c7a;
+        --line: rgba(67, 97, 238, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12111c;
+          --card: #1c1b2e;
+          --text: #eceaf6;
+          --muted: #a8a6c0;
+          --line: rgba(255, 255, 255, 0.08);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--text);
+        background: var(--bg);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+      }
+      a { color: var(--primary); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.1rem; }
+      header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+        padding: 1.1rem 0 3.4rem;
+      }
+      nav.top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 0.7rem; color: #fff; text-decoration: none; font-weight: 800; }
+      .brand img { width: 40px; height: 40px; border-radius: 10px; }
+      .top-links { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+      .top-links a { color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+      .hero { padding-top: 2.4rem; max-width: 720px; }
+      .badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        padding: 0.2rem 0.7rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 0.8rem 0 0.6rem;
+        font-size: clamp(2rem, 5vw, 3.3rem);
+        line-height: 1.12;
+      }
+      .lead { font-size: 1.08rem; opacity: 0.94; max-width: 38rem; }
+      .cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.4rem; }
+      .btn {
+        display: inline-block;
+        padding: 0.85rem 1.2rem;
+        border-radius: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
+      .btn-primary { background: #ffc439; color: #1a1a2e; }
+      .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+      section { padding: 2.6rem 0 0.4rem; }
+      h2 { margin: 0 0 0.8rem; font-size: 1.55rem; }
+      .intro { color: var(--muted); max-width: 46rem; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1.2rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.15rem 1.1rem 1.2rem;
+        box-shadow: 0 8px 24px rgba(58, 12, 163, 0.06);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(58, 12, 163, 0.12); }
+      .icon { font-size: 1.5rem; }
+      .card h3 { margin: 0.45rem 0 0.35rem; font-size: 1.05rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+      .step { background: var(--card); border-radius: 14px; padding: 1rem; border: 1px solid var(--line); }
+      .step strong { display: block; margin-bottom: 0.25rem; }
+      .platforms { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1rem; }
+      .pill {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.45rem 0.9rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      footer {
+        margin-top: 2.8rem;
+        padding: 1.6rem 0 2.2rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      footer .links { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+      footer a { font-weight: 700; text-decoration: none; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <header>
+      <div class="wrap">
+        <nav class="top" aria-label="Site">
+          <a class="brand" href="./">
+            <img src="icon.png" alt="" width="40" height="40" />
+            AI Time
+          </a>
+          <div class="top-links">
+            <a href="pay.html">Unlock web app</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="support.html">Support</a>
+          </div>
+        </nav>
+        <div class="hero">
+          <span class="badge">Version 1.5.2</span>
+          <h1>Talk to track your day.</h1>
+          <p class="lead">AI Time is a talking time coach. Say “start work”, plan sleep and focus hours, run a Pomodoro, and see how the week actually went — on the web, phone, tablet, and Mac.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="pay.html">Unlock web app — $4.99</a>
+            <a class="btn btn-ghost" href="support.html">Support</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2>What AI Time does</h2>
+        <p class="intro">It is built for people who want a spoken coach, not another silent timer. Activities, schedule goals, and notes stay on your device unless you connect a server. Voice is processed on the device; recordings are not stored.</p>
+      </section>
+
+      <section>
+        <h2>Features</h2>
+        <div class="grid">
+          <article class="card"><div class="icon">🎙️</div><h3>Talk</h3><p>Voice commands and spoken replies. Ask “how am I doing?” or say “stop everything”.</p></article>
+          <article class="card"><div class="icon">⏱️</div><h3>Track</h3><p>Start and stop activities, log past hours, and use quick starts for coding, prayer, meals, and meetings.</p></article>
+          <article class="card"><div class="icon">🍅</div><h3>Pomodoro</h3><p>Start a focus block by voice or tap. The timer ends on its own when the planned minutes are up.</p></article>
+          <article class="card"><div class="icon">📅</div><h3>Plan</h3><p>Set daily goals for sleep, work, eating, exercise, prayer, reading, and entertainment.</p></article>
+          <article class="card"><div class="icon">📊</div><h3>Stats</h3><p>See goals vs actual for today and totals for the last 7 days.</p></article>
+          <article class="card"><div class="icon">🔊</div><h3>Voices</h3><p>Pick from the voices already on your device, then set speed and pitch. Preview before you save.</p></article>
+          <article class="card"><div class="icon">🎨</div><h3>8 themes</h3><p>Violet, Ocean, Forest, Sunset, Midnight, Dark, Ramadan, and Calligraphy.</p></article>
+          <article class="card"><div class="icon">🌍</div><h3>15 languages</h3><p>English, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Hindi, Chinese, Japanese, Korean, Turkish, Urdu, and Bengali.</p></article>
+        </div>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step"><strong>1. Unlock</strong>Pay once with PayPal, email the receipt, then enter the unlock code.</div>
+          <div class="step"><strong>2. Talk or tap</strong>Say “start coding” or use Quick start on the Track tab.</div>
+          <div class="step"><strong>3. Plan the day</strong>Set hour goals and a daily note, then save the schedule.</div>
+          <div class="step"><strong>4. Review</strong>Open Stats for today and the last 7 days. Delete everything anytime from Tools.</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Platforms</h2>
+        <p class="intro">The paid web app runs in the browser after unlock. Phone and Mac builds use the same Flutter app. Store listings are not live yet — search will not find this app until they are published.</p>
+        <div class="platforms">
+          <span class="pill">Web · $4.99 unlock</span>
+          <span class="pill">Android</span>
+          <span class="pill">iPhone &amp; iPad</span>
+          <span class="pill">Mac</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="links">
+          <a href="./">Home</a>
+          <a href="pay.html">Web app</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="delete.html">Delete data</a>
+          <a href="support.html">Support</a>
+          <a href="flyer.html">Flyer</a>
+        </div>
+        Zub165 Technologies · zub165@yahoo.com · © 2026
+      </div>
+    </footer>
   </body>
 </html>
