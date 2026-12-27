@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png?v=1.1.3">
+    <link rel="apple-touch-icon" href="favicon-192.png?v=1.1.3">
+
     <title>Privacy Policy - AI Fundoscope</title>
     <style>
         body {
@@ -20,7 +23,7 @@
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Last Updated: December 20, 2026</p>
+    <p class="last-updated">Last Updated: December 27, 2026</p>
 
     <h2>App &amp; developer</h2>
     <ul>
@@ -61,24 +64,18 @@
     </ul>
 
     <h2>4. Data Storage</h2>
-    <p>We use a hybrid storage system:</p>
-    <ul>
-        <li><strong>Local Storage:</strong> Data is stored locally on your device for fast access</li>
-        <li><strong>Cloud Storage:</strong> Data is synchronized with secure cloud servers for backup and multi-device access</li>
-        <li>All data is encrypted both in transit and at rest</li>
-    </ul>
+    <p>Sign-in tokens, the selected theme and the selected language are stored on your device. Patient records, retinal images and analysis results are stored on our application server and loaded when you open an exam. Data in transit uses HTTPS.</p>
 
     <h2>5. Data Security</h2>
     <p>We implement industry-standard security measures:</p>
     <ul>
         <li>HTTPS encryption for all data transmission</li>
-        <li>Encrypted database storage</li>
-        <li>Access controls and authentication</li>
-        <li>Regular security audits</li>
+        <li>Access controls and authentication (JWT)</li>
+        <li>Account-scoped access to exams and reports</li>
     </ul>
 
-    <h2>6. HIPAA Compliance</h2>
-    <p>We are committed to maintaining HIPAA (Health Insurance Portability and Accountability Act) compliance. All Protected Health Information (PHI) is handled according to HIPAA regulations.</p>
+    <h2>6. Health information</h2>
+    <p>Retinal images and related patient details are health information. We transmit them over HTTPS and store them on our application server for the account that uploaded them. AI Fundoscope is a screening aid for clinicians; clinics that are covered entities remain responsible for their own HIPAA (or local health-privacy) obligations, including any Business Associate Agreement they require before using the service with identifiable patient data.</p>
 
     <h2>7. Data Sharing</h2>
     <p>We do not sell, trade, or rent your personal information to third parties. We may share data only:</p>
@@ -115,7 +112,7 @@
     <p>Retinal images are analysed on our own server (OpenCV and a self-hosted Ollama vision model). For Premium subscribers, the image is also sent to OpenAI (gpt-4o-mini) for grading; OpenAI processes it to return the result and does not use API data to train its models. Results are a screening aid, not a diagnosis.</p>
 
     <h2>12. Subscriptions &amp; Payments</h2>
-    <p>The optional AI Fundoscope Premium monthly subscription is sold and billed by Apple (App Store) or Google (Google Play). We never see your card details; we receive only the store's purchase confirmation (product, transaction reference and renewal date) to unlock Premium grading on your account.</p>
+    <p>The optional AI Fundoscope Premium monthly subscription is sold and billed by Apple (App Store) or Google (Google Play). We never see your card details; we receive only the store's purchase confirmation (product, transaction reference and renewal date) to unlock Premium grading on your account. Browser access is a one-time PayPal payment; PayPal processes the card, and we receive the payment receipt you email us so we can send an unlock code. Unlock is stored in that browser's local storage.</p>
 
     <h2>13. Children's Privacy</h2>
     <p>Our application is not intended for use by individuals under the age of 18. We do not knowingly collect information from children.</p>
